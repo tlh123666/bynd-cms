@@ -6,6 +6,7 @@
         <h1>{{ t('devices.title') }}</h1>
         <p>{{ t('devices.subtitle') }}</p>
       </div>
+      <ElButton @click="firmwareVisible = true">{{ t('firmware.title') }}</ElButton>
     </div>
 
     <StatCards :items="statCards" />
@@ -96,6 +97,8 @@
         </ElTableColumn>
       </ArtTable>
     </ElCard>
+
+    <FirmwareReleasesDialog v-model="firmwareVisible" />
 
     <ElDrawer v-model="drawerVisible" :title="t('devices.detailTitle')" size="720px">
       <div v-loading="detailLoading">
@@ -198,6 +201,42 @@
             </ElTable>
             <ElEmpty v-else :description="t('devices.noBindingHistory')" :image-size="72" />
           </section>
+
+          <section v-if="detail.operations" class="detail-section">
+            <h3>{{ t('firmware.activity') }}</h3>
+            <ElTable
+              :data="detail.operations"
+              size="small"
+              :empty-text="t('firmware.emptyActivity')"
+            >
+              <ElTableColumn :label="t('firmware.operation')" min-width="150">
+                <template #default="{ row }">{{
+                  t(`firmware.operationType.${row.type}`)
+                }}</template>
+              </ElTableColumn>
+              <ElTableColumn :label="t('firmware.status')" min-width="115">
+                <template #default="{ row }">
+                  <ElTag :type="operationTag(row.status)" effect="plain">
+                    {{ t(`firmware.operationStatus.${row.status}`) }}
+                  </ElTag>
+                </template>
+              </ElTableColumn>
+              <ElTableColumn :label="t('firmware.startedAt')" width="180">
+                <template #default="{ row }">{{ optionalDateTime(row.createdAt) }}</template>
+              </ElTableColumn>
+              <ElTableColumn :label="t('firmware.completedAt')" width="180">
+                <template #default="{ row }">{{ optionalDateTime(row.completedAt) }}</template>
+              </ElTableColumn>
+              <ElTableColumn
+                :label="t('firmware.errorCode')"
+                prop="errorCode"
+                min-width="130"
+                show-overflow-tooltip
+              >
+                <template #default="{ row }">{{ row.errorCode || '—' }}</template>
+              </ElTableColumn>
+            </ElTable>
+          </section>
         </template>
       </div>
     </ElDrawer>
@@ -213,10 +252,12 @@
     fetchDeviceRecords,
     type DeviceDetail,
     type DeviceListParams,
+    type DeviceOperation,
     type DeviceStats
   } from '@/api/device'
   import StatCards from '../components/StatCards.vue'
   import { formatDateTime } from '../shared'
+  import FirmwareReleasesDialog from './FirmwareReleasesDialog.vue'
 
   defineOptions({ name: 'DeviceManagement' })
 
@@ -225,8 +266,19 @@
   const connectionStatuses = ['online', 'offline', 'unknown']
   const bindingStatuses = ['bound', 'unbound']
   const drawerVisible = ref(false)
+  const firmwareVisible = ref(false)
   const detailLoading = ref(false)
   const detail = ref<DeviceDetail>()
+  const operationTag = (status: DeviceOperation['status']) => {
+    const tags = {
+      pending: 'warning',
+      succeeded: 'success',
+      failed: 'danger',
+      canceled: 'info',
+      expired: 'info'
+    } as const
+    return tags[status]
+  }
   const stats = ref<DeviceStats>({
     totalDevices: 0,
     boundDevices: 0,

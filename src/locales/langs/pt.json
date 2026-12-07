@@ -1,4 +1,48 @@
 {
+  "firmware": {
+    "title": "Versões de firmware",
+    "capability": "A publicação disponibiliza os metadados do pacote para dispositivos compatíveis. A instalação depende da pulseira e do driver Bluetooth do app. O driver V8 atual permite consultar versões.",
+    "allModels": "Todos os modelos",
+    "model": "Modelo do dispositivo",
+    "reload": "Atualizar",
+    "newRelease": "Nova versão",
+    "loadFailed": "Não foi possível carregar as informações de firmware. Atualize para tentar novamente.",
+    "empty": "Nenhum firmware publicado para esta seleção.",
+    "hardware": "Revisão de hardware",
+    "hardwareHint": "Informe a revisão exata. Use * somente se o fabricante certificar o pacote para todas as revisões deste modelo.",
+    "version": "Versão do firmware",
+    "downloadUrl": "Endereço HTTPS do pacote",
+    "sizeBytes": "Tamanho (bytes)",
+    "releaseNotes": "Notas da versão",
+    "publishedAt": "Publicação",
+    "publish": "Publicar firmware",
+    "confirmPublish": "Publicar o firmware {version} para {model}, revisão de hardware {hardware}? Apps compatíveis podem encontrar esta versão imediatamente.",
+    "published": "Versão de firmware publicada.",
+    "required": "Este campo é obrigatório.",
+    "invalidVersion": "Informe uma versão como 0.0.8.8 (V8) ou 2.4.1.",
+    "invalidUrl": "Informe um endereço HTTPS válido sem credenciais ou fragmento.",
+    "invalidChecksum": "Informe um código hexadecimal de 64 dígitos.",
+    "invalidSize": "Informe o tamanho inteiro em bytes (até 256 MiB).",
+    "activity": "Histórico de operações da pulseira",
+    "emptyActivity": "Nenhuma operação registrada.",
+    "operation": "Operação",
+    "status": "Status",
+    "startedAt": "Início",
+    "completedAt": "Conclusão",
+    "errorCode": "Código do erro",
+    "operationType": {
+      "restart": "Reiniciar",
+      "erase_data": "Apagar registros não sincronizados",
+      "firmware_update": "Atualizar firmware"
+    },
+    "operationStatus": {
+      "pending": "Pendente",
+      "succeeded": "Concluída",
+      "failed": "Falhou",
+      "canceled": "Cancelada",
+      "expired": "Expirada"
+    }
+  },
   "httpMsg": {
     "unauthorized": "Acesso não autorizado. Entre novamente.",
     "forbidden": "O acesso a este recurso é proibido",
