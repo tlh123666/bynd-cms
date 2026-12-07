@@ -73,6 +73,42 @@ export interface DeviceBindingEvent {
 export interface DeviceDetail {
   summary: DeviceItem
   bindingEvents: DeviceBindingEvent[]
+  operations?: DeviceOperation[]
+}
+
+export interface DeviceOperation {
+  id: string
+  type: 'restart' | 'erase_data' | 'firmware_update'
+  status: 'pending' | 'succeeded' | 'failed' | 'canceled' | 'expired'
+  firmwareReleaseId: string | null
+  errorCode: string | null
+  createdAt: string
+  completedAt: string | null
+}
+
+export interface DeviceFirmwareModel {
+  id: string
+  manufacturer: string
+  modelCode: string
+  displayName: string
+}
+
+export interface PublishFirmwareInput {
+  deviceModelId: string
+  hardwareRevision: string
+  version: string
+  downloadUrl: string
+  sha256: string
+  sizeBytes: number
+  releaseNotes: string
+}
+
+export interface DeviceFirmwareRelease extends PublishFirmwareInput {
+  id: string
+  modelName: string
+  modelCode: string
+  manufacturer: string
+  publishedAt: string
 }
 
 export const fetchDeviceRecords = (params: DeviceListParams) =>
@@ -80,3 +116,19 @@ export const fetchDeviceRecords = (params: DeviceListParams) =>
 
 export const fetchDeviceDetail = (id: string) =>
   request.get<DeviceDetail>({ url: `/api/devices/${id}` })
+
+export const fetchDeviceFirmwareModels = () =>
+  request.get<DeviceFirmwareModel[]>({ url: '/api/devices/firmware-models' })
+
+export const fetchDeviceFirmwareReleases = (params: {
+  page: number
+  pageSize: number
+  deviceModelId?: string
+}) =>
+  request.get<{ items: DeviceFirmwareRelease[]; total: number }>({
+    url: '/api/devices/firmware-releases',
+    params
+  })
+
+export const publishDeviceFirmware = (data: PublishFirmwareInput) =>
+  request.post({ url: '/api/devices/firmware-releases', data })

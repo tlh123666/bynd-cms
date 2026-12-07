@@ -1,4 +1,48 @@
 {
+  "firmware": {
+    "title": "Firmware releases",
+    "capability": "A release makes package metadata available to compatible devices. Installation depends on the band and the app’s Bluetooth driver. The current V8 driver can check versions.",
+    "allModels": "All device models",
+    "model": "Device model",
+    "reload": "Refresh",
+    "newRelease": "New release",
+    "loadFailed": "Firmware information could not be loaded. Refresh to try again.",
+    "empty": "No published firmware for this selection.",
+    "hardware": "Hardware revision",
+    "hardwareHint": "Enter the exact revision. Use * only if the vendor certifies the package for all revisions of this model.",
+    "version": "Firmware version",
+    "downloadUrl": "Package HTTPS URL",
+    "sizeBytes": "Size (bytes)",
+    "releaseNotes": "Release notes",
+    "publishedAt": "Published at",
+    "publish": "Publish firmware",
+    "confirmPublish": "Publish firmware {version} for {model}, hardware revision {hardware}? Compatible apps can discover this release immediately.",
+    "published": "Firmware release published.",
+    "required": "This field is required.",
+    "invalidVersion": "Enter a version such as 0.0.8.8 (V8) or 2.4.1.",
+    "invalidUrl": "Enter a valid HTTPS URL without credentials or a fragment.",
+    "invalidChecksum": "Enter a 64-digit hexadecimal checksum.",
+    "invalidSize": "Enter the package size in whole bytes (up to 256 MiB).",
+    "activity": "Device operation history",
+    "emptyActivity": "No device operations recorded.",
+    "operation": "Operation",
+    "status": "Status",
+    "startedAt": "Started at",
+    "completedAt": "Completed at",
+    "errorCode": "Error code",
+    "operationType": {
+      "restart": "Restart",
+      "erase_data": "Clear unsynced records",
+      "firmware_update": "Firmware update"
+    },
+    "operationStatus": {
+      "pending": "Pending",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "canceled": "Canceled",
+      "expired": "Expired"
+    }
+  },
   "httpMsg": {
     "unauthorized": "Unauthorized access, please login again",
     "forbidden": "Access to this resource is forbidden",
